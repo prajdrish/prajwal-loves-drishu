@@ -11,13 +11,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
 <style>
+
 :root{
---ink:#684b48;
---muted:#9b716e;
+--ink:#514039;
+--muted:#9a7769;
 --paper:#ead9bd;
---lav:#d9c9ef;
---pink:#f3d7e5;
---gold:#f5dfaa;
+--lav:#d9bda5;
+--pink:#d8a6a0;
+--gold:#c49b65;
 }
 
 *{box-sizing:border-box}
@@ -85,150 +86,6 @@ right:-180px;
 top:60%;
 }
 
-/* =====================================
-   VINTAGE ENVELOPE INTRO
-===================================== */
-
-.envelope-screen{
-position:fixed;
-inset:0;
-z-index:100;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-background:
-radial-gradient(ellipse at center,#49334b 0%,#21182e 55%,#09091b 100%);
-transition:opacity 1s ease,visibility 1s ease;
-}
-
-.envelope-screen.opened{
-opacity:0;
-visibility:hidden;
-pointer-events:none;
-}
-
-.envelope-message{
-color:#f3dce5;
-font:2.4rem 'Caveat',cursive;
-text-align:center;
-margin-bottom:55px;
-padding:0 15px;
-}
-
-.envelope-message span{
-display:block;
-font-size:1.35rem;
-color:#d4b6ca;
-margin-top:8px;
-}
-
-.envelope{
-width:min(340px,82vw);
-height:220px;
-position:relative;
-cursor:pointer;
-perspective:1000px;
-filter:drop-shadow(0 25px 35px #0009);
-}
-
-.envelope-back{
-position:absolute;
-inset:0;
-background:#cba98e;
-border-radius:5px;
-}
-
-.letter-inside{
-position:absolute;
-width:88%;
-height:180px;
-left:6%;
-bottom:5px;
-background:
-repeating-linear-gradient(
-0deg,
-#ead9bd 0px,
-#ead9bd 3px,
-#e5d1b3 4px
-);
-border:1px solid #c9ad8d;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-color:#805b62;
-font:1.5rem 'Caveat',cursive;
-transition:transform 1.2s ease;
-z-index:2;
-}
-
-.letter-inside strong{
-font-size:2.3rem;
-color:#a04e62;
-}
-
-.envelope-front{
-position:absolute;
-inset:0;
-z-index:3;
-background:#d8bba3;
-clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);
-}
-
-.envelope-flap{
-position:absolute;
-inset:0;
-z-index:4;
-background:#e8cdb5;
-clip-path:polygon(0 0,100% 0,50% 65%);
-transform-origin:top;
-transition:transform .8s ease;
-backface-visibility:hidden;
-}
-
-.wax-seal{
-position:absolute;
-z-index:5;
-top:42%;
-left:50%;
-transform:translate(-50%,-50%);
-width:48px;
-height:48px;
-display:grid;
-place-items:center;
-border-radius:50%;
-background:radial-gradient(circle at 35% 30%,#d87583,#8e263c);
-color:#ffe3dc;
-font-size:1.8rem;
-box-shadow:0 4px 10px #54202c88;
-transition:opacity .4s;
-}
-
-.envelope.open .envelope-flap{
-transform:rotateX(180deg);
-z-index:1;
-}
-
-.envelope.open .wax-seal{
-opacity:0;
-}
-
-.envelope.open .letter-inside{
-transform:translateY(-145px);
-}
-
-.envelope-hint{
-font:1.4rem 'Caveat',cursive;
-color:#e9c9df;
-margin-top:55px;
-animation:hintPulse 2s infinite;
-}
-
-@keyframes hintPulse{
-50%{opacity:.45}
-}
-
 /* HERO */
 
 .hero{
@@ -246,7 +103,7 @@ position:relative;
 letter-spacing:.32em;
 text-transform:uppercase;
 font-size:.68rem;
-color:#d8c5f0;
+color:#e5cba9;
 }
 
 .hero h1{
@@ -271,7 +128,7 @@ color:#e7d9f3;
 .scroll{
 display:inline-block;
 margin-top:40px;
-color:#d8c5f0;
+color:#e5cba9;
 text-decoration:none;
 font-size:.8rem;
 letter-spacing:.12em;
@@ -288,9 +145,7 @@ animation:bob 1.8s infinite;
 50%{transform:translateY(7px)}
 }
 
-/* =====================================
-   VINTAGE LETTER PAPER
-===================================== */
+/* LETTER PAPER */
 
 main{
 max-width:980px;
@@ -302,9 +157,10 @@ padding:0 20px 100px;
 background-color:#ead9bd;
 
 background-image:
-radial-gradient(ellipse at 10% 15%,#fff1d044,transparent 35%),
-radial-gradient(ellipse at 90% 80%,#b58a6540,transparent 40%),
-radial-gradient(ellipse at 80% 10%,#fff5df55,transparent 30%),
+radial-gradient(ellipse at 0% 0%,#fff4dfcc,transparent 38%),
+radial-gradient(ellipse at 100% 100%,#b88c6b44,transparent 40%),
+radial-gradient(ellipse at 100% 0%,#d8a6a633,transparent 30%),
+radial-gradient(ellipse at 0% 100%,#d8a6a633,transparent 30%),
 repeating-linear-gradient(
 0deg,
 #8c674408 0px,
@@ -314,34 +170,50 @@ transparent 4px
 );
 
 color:var(--ink);
-border-radius:3px;
-border:1px solid #c6a98b;
+border-radius:5px 5px 18px 18px;
 padding:clamp(25px,6vw,68px);
-box-shadow:0 25px 90px #0009;
+box-shadow:0 24px 90px #0008;
 position:relative;
 }
+
+/* INNER VINTAGE BORDER */
 
 .chapter:before{
 content:"";
 position:absolute;
-inset:10px;
-border:1px solid #b9987b;
+inset:13px;
+border:1px solid #b99576;
 border-radius:3px;
 pointer-events:none;
+opacity:.75;
 }
 
-/* KISS PRINTS */
+/* ROSE IN TOP CORNER */
 
 .chapter:after{
-content:"💋";
+content:"🌹";
 position:absolute;
-top:22px;
-right:25px;
-font-size:35px;
-opacity:.55;
-transform:rotate(18deg);
+top:24px;
+right:27px;
+font-size:36px;
+opacity:.82;
+transform:rotate(17deg);
 pointer-events:none;
+filter:sepia(.18);
 }
+
+/* PAPER FLORAL CORNERS */
+
+.chapter{
+background-repeat:
+no-repeat,
+no-repeat,
+no-repeat,
+no-repeat,
+repeat;
+}
+
+/* CHAPTER HEADING */
 
 .chapter-head{
 text-align:center;
@@ -349,20 +221,17 @@ position:relative;
 margin-bottom:35px;
 }
 
-.chapter-head:after{
-content:"💋";
-position:absolute;
-bottom:-25px;
-left:5px;
-font-size:22px;
-opacity:.35;
-transform:rotate(-20deg);
-pointer-events:none;
-}
-
 .chapter-head .tiny{
 font:1.4rem 'Caveat',cursive;
-color:#9b716e;
+color:#a16e68;
+}
+
+.chapter-head .tiny:before{
+content:"🌹  ";
+}
+
+.chapter-head .tiny:after{
+content:"  🌹";
 }
 
 .chapter-head h2{
@@ -373,14 +242,24 @@ color:#81515a;
 
 .chapter-head p{
 font:1.25rem 'Caveat',cursive;
-color:#9b716e;
+color:#9e786c;
 margin:0;
+}
+
+.chapter-head:after{
+content:"❀  ♡  ❀";
+display:block;
+margin-top:15px;
+font-size:20px;
+letter-spacing:9px;
+color:#a66b72;
+opacity:.85;
+pointer-events:none;
 }
 
 /* ==========================================
    DRISHU MICRO TYPOGRAPHY
-   EVERY LETTER IS MADE FROM DRISHU
-========================================== */
+   ========================================== */
 
 .letter{
 position:relative;
@@ -389,10 +268,12 @@ color:transparent;
 -webkit-text-fill-color:transparent;
 }
 
+/* EACH PARAGRAPH MADE FROM DRISHU */
+
 .letter p{
 margin:0 0 22px;
 
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='6' viewBox='0 0 28 6'%3E%3Crect width='28' height='6' fill='%23684b48'/%3E%3Cg fill='%23ead9bd' font-family='Arial,sans-serif' font-size='2.7' font-weight='bold'%3E%3Ctext x='0' y='2.8'%3EDRISHU%3C/text%3E%3Ctext x='0' y='5.7'%3EDRISHU%3C/text%3E%3C/g%3E%3C/svg%3E");
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='6' viewBox='0 0 28 6'%3E%3Crect width='28' height='6' fill='%2351445f'/%3E%3Cg fill='%23ead9bd' font-family='Arial,sans-serif' font-size='2.7' font-weight='bold'%3E%3Ctext x='0' y='2.8'%3EDRISHU%3C/text%3E%3Ctext x='0' y='5.7'%3EDRISHU%3C/text%3E%3C/g%3E%3C/svg%3E");
 
 background-size:28px 6px;
 background-repeat:repeat;
@@ -406,14 +287,14 @@ color:transparent;
 font-size:1.35em;
 }
 
-/* LETTER DIVIDER */
+/* DIVIDERS */
 
 .divider{
 text-align:center;
 color:#a66b72;
 letter-spacing:.55em;
 margin:35px 0;
-font-size:1.1rem;
+font-size:1.25rem;
 }
 
 /* NOTES */
@@ -437,10 +318,10 @@ justify-content:center;
 }
 
 .note{
-border:0;
+border:1px solid #c8a98b;
 cursor:pointer;
-background:linear-gradient(145deg,#fff4df,#e9d9f0);
-color:#765e83;
+background:linear-gradient(145deg,#f8e9cf,#e9d2b5);
+color:#805b62;
 padding:17px 22px;
 min-width:145px;
 min-height:92px;
@@ -448,6 +329,17 @@ transform:rotate(var(--r));
 box-shadow:0 12px 25px #0005;
 font:1.3rem 'Caveat',cursive;
 transition:.25s;
+position:relative;
+}
+
+.note:before{
+content:"❀";
+position:absolute;
+top:5px;
+right:9px;
+font-size:13px;
+color:#b77c83;
+opacity:.7;
 }
 
 .note:hover{
@@ -460,15 +352,15 @@ font:.68rem 'DM Sans',sans-serif;
 letter-spacing:.12em;
 text-transform:uppercase;
 margin-top:7px;
-color:#a58cae;
+color:#a16e68;
 }
 
-/* ORIGINAL NOTE MODAL */
+/* NOTE MODAL */
 
 .modal{
 position:fixed;
 inset:0;
-background:#080817d9;
+background:#080817e8;
 display:none;
 place-items:center;
 padding:20px;
@@ -480,13 +372,21 @@ z-index:10;
 .modal-card{
 max-width:480px;
 width:100%;
-background:#fff9f0;
-color:#6d557d;
+background:linear-gradient(145deg,#f8e9cf,#ead5bd);
+color:#805b62;
 padding:38px 30px;
+border:1px solid #c8a98b;
 border-radius:8px;
 box-shadow:0 20px 80px #0009;
 text-align:center;
 position:relative;
+}
+
+.modal-card:before{
+content:"🌹";
+display:block;
+font-size:28px;
+margin-bottom:8px;
 }
 
 .modal-card .close{
@@ -496,7 +396,7 @@ top:10px;
 border:0;
 background:none;
 font-size:1.5rem;
-color:#9b83a7;
+color:#9b746a;
 cursor:pointer;
 }
 
@@ -506,7 +406,7 @@ margin:15px 0;
 }
 
 .modal-card .spark{
-color:#c79dc9;
+color:#a66b72;
 font-size:1.5rem;
 }
 
@@ -519,8 +419,13 @@ color:#e9d9f4;
 }
 
 .end .heart{
-font-size:1.8rem;
-color:#e8b8d2;
+font-size:2.2rem;
+color:#d89ba5;
+}
+
+.end .heart:after{
+content:" 🌹";
+font-size:1.5rem;
 }
 
 .end p{
@@ -531,7 +436,7 @@ margin:12px 0;
 .footer{
 font-size:.72rem;
 letter-spacing:.18em;
-color:#a996bd;
+color:#c3a8c9;
 margin-top:30px;
 }
 
@@ -580,10 +485,18 @@ width:min(470px,100%);
 padding:42px 30px;
 text-align:center;
 border-radius:12px;
-background:linear-gradient(145deg,#fffaf2,#f4e5f5);
-color:#765e83;
+background:linear-gradient(145deg,#f8e9cf,#ead5bd);
+color:#805b62;
+border:1px solid #c8a98b;
 box-shadow:0 20px 90px #0009;
 animation:popIn .35s ease;
+}
+
+.love-card:before{
+content:"🌹";
+display:block;
+font-size:28px;
+margin-bottom:12px;
 }
 
 @keyframes popIn{
@@ -593,7 +506,7 @@ to{opacity:1;transform:scale(1) translateY(0)}
 
 .love-card .quote-decoration{
 font-size:1.5rem;
-color:#c69bcf;
+color:#a66b72;
 }
 
 .love-card p{
@@ -603,8 +516,8 @@ margin:22px 0;
 
 .love-card button{
 border:0;
-background:#e9d9f0;
-color:#765e83;
+background:#b77c83;
+color:#fff5e9;
 border-radius:30px;
 padding:10px 22px;
 font-family:'DM Sans',sans-serif;
@@ -624,7 +537,7 @@ cursor:pointer;
 .chapter:after{
 font-size:25px;
 top:15px;
-right:15px;
+right:17px;
 }
 
 .letter{font-size:1.2rem}
@@ -633,9 +546,9 @@ right:15px;
 
 .love-star{font-size:18px;padding:7px}
 
-.envelope{transform:scale(.9)}
-
-.envelope-message{font-size:2rem}
+.chapter-head h2{
+padding:0 8px;
+}
 
 }
 
@@ -651,40 +564,15 @@ scroll-behavior:auto!important;
 
 }
 
+::selection{
+background:#b77c83;
+color:#fff4e6;
+}
+
 </style>
 </head>
 
 <body>
-
-<!-- VINTAGE ENVELOPE INTRO -->
-
-<div class="envelope-screen" id="envelopeScreen">
-
-<div class="envelope-message">
-A little something for you
-<span>made with all my love ♡</span>
-</div>
-
-<div class="envelope" id="envelope">
-
-<div class="envelope-back"></div>
-
-<div class="letter-inside">
-<span>To my favourite person</span>
-<strong>Drishu ♡</strong>
-</div>
-
-<div class="envelope-front"></div>
-
-<div class="envelope-flap"></div>
-
-<div class="wax-seal">♡</div>
-
-</div>
-
-<p class="envelope-hint">tap the envelope to open it ✧</p>
-
-</div>
 
 <div id="stars"></div>
 <div class="glow"></div>
@@ -724,6 +612,8 @@ READ OUR LITTLE STORY
 </div>
 
 <div class="letter">
+
+<!-- YOUR ORIGINAL LETTER — UNCHANGED -->
 
 <p>Sometimes I sit and think about how everything started and honestly it's still funny to me that a simple game like Among Us brought me to someone who would eventually become my entire world. Out of all the people I could have met and all the random games I could have joined somehow I ended up finding you. I never imagined that a game would introduce me to someone who would become so important to me. But from the moment I first saw you something about you caught my attention. I don't even know how to explain it properly but there was something that made me choose you. And look at us now. The girl I met through a game became the girl I want to tell everything to the girl whose presence makes my days better and the girl who holds such a special place in my heart that nobody else could ever replace it.</p>
 
@@ -820,7 +710,7 @@ a tiny promise
 
 </main>
 
-<!-- ORIGINAL NOTE POPUP -->
+<!-- NOTE POPUP -->
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="A little note">
 
@@ -838,7 +728,7 @@ a tiny promise
 
 </div>
 
-<!-- LOVE STAR POPUP -->
+<!-- LOVE QUOTE POPUP -->
 
 <div class="love-modal" id="loveModal" role="dialog" aria-modal="true">
 
@@ -859,31 +749,6 @@ a tiny promise
 </div>
 
 <script>
-
-/* ENVELOPE OPENING */
-
-const envelope=document.getElementById('envelope');
-const envelopeScreen=document.getElementById('envelopeScreen');
-
-envelope.addEventListener('click',()=>{
-
-if(envelope.classList.contains('open'))return;
-
-envelope.classList.add('open');
-
-setTimeout(()=>{
-envelopeScreen.classList.add('opened');
-},1500);
-
-setTimeout(()=>{
-document.getElementById('letter').scrollIntoView({
-behavior:'smooth',
-block:'start'
-});
-},2300);
-
-});
-
 
 /* ORIGINAL NOTE POPUP */
 
