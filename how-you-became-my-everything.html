@@ -11,14 +11,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
 <style>
-
 :root{
---ink:#514039;
---muted:#9a7769;
---paper:#ead9bd;
---lav:#d9bda5;
---pink:#d8a6a0;
---gold:#c49b65;
+--ink:#594337;
+--muted:#98796a;
+--paper:#f4ead8;
+--lav:#dfc5ad;
+--pink:#ead0c1;
+--gold:#c6a36c;
+--rose:#a65e61;
 }
 
 *{box-sizing:border-box}
@@ -103,7 +103,7 @@ position:relative;
 letter-spacing:.32em;
 text-transform:uppercase;
 font-size:.68rem;
-color:#e5cba9;
+color:#d8c5f0;
 }
 
 .hero h1{
@@ -128,7 +128,7 @@ color:#e7d9f3;
 .scroll{
 display:inline-block;
 margin-top:40px;
-color:#e5cba9;
+color:#d8c5f0;
 text-decoration:none;
 font-size:.8rem;
 letter-spacing:.12em;
@@ -145,7 +145,9 @@ animation:bob 1.8s infinite;
 50%{transform:translateY(7px)}
 }
 
-/* LETTER PAPER */
+/* ==========================================
+   ANTIQUE LETTER PAPER
+   ========================================== */
 
 main{
 max-width:980px;
@@ -154,66 +156,43 @@ padding:0 20px 100px;
 }
 
 .chapter{
-background-color:#ead9bd;
-
-background-image:
-radial-gradient(ellipse at 0% 0%,#fff4dfcc,transparent 38%),
-radial-gradient(ellipse at 100% 100%,#b88c6b44,transparent 40%),
-radial-gradient(ellipse at 100% 0%,#d8a6a633,transparent 30%),
-radial-gradient(ellipse at 0% 100%,#d8a6a633,transparent 30%),
-repeating-linear-gradient(
-0deg,
-#8c674408 0px,
-#8c674408 1px,
-transparent 1px,
-transparent 4px
-);
-
+background:
+radial-gradient(ellipse at 12% 8%,#fff9e8 0%,transparent 35%),
+radial-gradient(ellipse at 90% 90%,#e8d5b9 0%,transparent 40%),
+linear-gradient(135deg,#f7efdf,#eee0c9 55%,#f5ead7);
 color:var(--ink);
-border-radius:5px 5px 18px 18px;
+border-radius:4px 4px 18px 18px;
 padding:clamp(25px,6vw,68px);
 box-shadow:0 24px 90px #0008;
 position:relative;
+overflow:hidden;
 }
 
-/* INNER VINTAGE BORDER */
+/* Vintage paper texture */
 
 .chapter:before{
 content:"";
 position:absolute;
-inset:13px;
-border:1px solid #b99576;
+inset:12px;
+border:1px solid #c9ad8c;
 border-radius:3px;
 pointer-events:none;
-opacity:.75;
+opacity:.8;
 }
 
-/* ROSE IN TOP CORNER */
+/* Rose decoration */
 
 .chapter:after{
 content:"🌹";
 position:absolute;
-top:24px;
-right:27px;
-font-size:36px;
+top:25px;
+right:28px;
+font-size:35px;
 opacity:.82;
-transform:rotate(17deg);
+transform:rotate(15deg);
 pointer-events:none;
-filter:sepia(.18);
+filter:saturate(.75);
 }
-
-/* PAPER FLORAL CORNERS */
-
-.chapter{
-background-repeat:
-no-repeat,
-no-repeat,
-no-repeat,
-no-repeat,
-repeat;
-}
-
-/* CHAPTER HEADING */
 
 .chapter-head{
 text-align:center;
@@ -221,44 +200,38 @@ position:relative;
 margin-bottom:35px;
 }
 
+/* Floral decoration below headings */
+
+.chapter-head:after{
+content:"❀  ·  ♡  ·  ❀";
+display:block;
+margin-top:15px;
+font-size:20px;
+letter-spacing:7px;
+color:#a66b63;
+opacity:.85;
+}
+
 .chapter-head .tiny{
 font:1.4rem 'Caveat',cursive;
-color:#a16e68;
-}
-
-.chapter-head .tiny:before{
-content:"🌹  ";
-}
-
-.chapter-head .tiny:after{
-content:"  🌹";
+color:#a77d69;
 }
 
 .chapter-head h2{
 font:500 clamp(2rem,5vw,3.3rem) 'Playfair Display',serif;
 margin:8px 0;
-color:#81515a;
+color:#70503e;
 }
 
 .chapter-head p{
 font:1.25rem 'Caveat',cursive;
-color:#9e786c;
+color:#987b68;
 margin:0;
-}
-
-.chapter-head:after{
-content:"❀  ♡  ❀";
-display:block;
-margin-top:15px;
-font-size:20px;
-letter-spacing:9px;
-color:#a66b72;
-opacity:.85;
-pointer-events:none;
 }
 
 /* ==========================================
    DRISHU MICRO TYPOGRAPHY
+   APPLIED TO EVERY LETTER AND PARAGRAPH
    ========================================== */
 
 .letter{
@@ -268,12 +241,12 @@ color:transparent;
 -webkit-text-fill-color:transparent;
 }
 
-/* EACH PARAGRAPH MADE FROM DRISHU */
+/* Each paragraph gets its own microscopic pattern */
 
 .letter p{
 margin:0 0 22px;
 
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='6' viewBox='0 0 28 6'%3E%3Crect width='28' height='6' fill='%2351445f'/%3E%3Cg fill='%23ead9bd' font-family='Arial,sans-serif' font-size='2.7' font-weight='bold'%3E%3Ctext x='0' y='2.8'%3EDRISHU%3C/text%3E%3Ctext x='0' y='5.7'%3EDRISHU%3C/text%3E%3C/g%3E%3C/svg%3E");
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='6' viewBox='0 0 28 6'%3E%3Crect width='28' height='6' fill='%23594337'/%3E%3Cg fill='%23f4ead8' font-family='Arial,sans-serif' font-size='2.7' font-weight='bold'%3E%3Ctext x='0' y='2.8'%3EDRISHU%3C/text%3E%3Ctext x='0' y='5.7'%3EDRISHU%3C/text%3E%3C/g%3E%3C/svg%3E");
 
 background-size:28px 6px;
 background-repeat:repeat;
@@ -283,18 +256,20 @@ color:transparent;
 -webkit-text-fill-color:transparent;
 }
 
+/* Original first-letter sizing */
+
 .letter p:first-letter{
 font-size:1.35em;
 }
 
-/* DIVIDERS */
+/* LETTER DIVIDER */
 
 .divider{
 text-align:center;
-color:#a66b72;
+color:#a66b63;
 letter-spacing:.55em;
 margin:35px 0;
-font-size:1.25rem;
+font-size:1.2rem;
 }
 
 /* NOTES */
@@ -318,10 +293,11 @@ justify-content:center;
 }
 
 .note{
-border:1px solid #c8a98b;
+border:1px solid #d6bda0;
 cursor:pointer;
-background:linear-gradient(145deg,#f8e9cf,#e9d2b5);
-color:#805b62;
+background:
+linear-gradient(145deg,#fff8e9,#ead9c4);
+color:#765443;
 padding:17px 22px;
 min-width:145px;
 min-height:92px;
@@ -329,17 +305,6 @@ transform:rotate(var(--r));
 box-shadow:0 12px 25px #0005;
 font:1.3rem 'Caveat',cursive;
 transition:.25s;
-position:relative;
-}
-
-.note:before{
-content:"❀";
-position:absolute;
-top:5px;
-right:9px;
-font-size:13px;
-color:#b77c83;
-opacity:.7;
 }
 
 .note:hover{
@@ -352,15 +317,15 @@ font:.68rem 'DM Sans',sans-serif;
 letter-spacing:.12em;
 text-transform:uppercase;
 margin-top:7px;
-color:#a16e68;
+color:#a17e6c;
 }
 
-/* NOTE MODAL */
+/* ORIGINAL NOTE MODAL */
 
 .modal{
 position:fixed;
 inset:0;
-background:#080817e8;
+background:#080817d9;
 display:none;
 place-items:center;
 padding:20px;
@@ -372,21 +337,14 @@ z-index:10;
 .modal-card{
 max-width:480px;
 width:100%;
-background:linear-gradient(145deg,#f8e9cf,#ead5bd);
-color:#805b62;
+background:linear-gradient(145deg,#fff9eb,#eee0ce);
+color:#70503e;
 padding:38px 30px;
-border:1px solid #c8a98b;
 border-radius:8px;
 box-shadow:0 20px 80px #0009;
 text-align:center;
 position:relative;
-}
-
-.modal-card:before{
-content:"🌹";
-display:block;
-font-size:28px;
-margin-bottom:8px;
+border:1px solid #d4b99a;
 }
 
 .modal-card .close{
@@ -396,7 +354,7 @@ top:10px;
 border:0;
 background:none;
 font-size:1.5rem;
-color:#9b746a;
+color:#9b7868;
 cursor:pointer;
 }
 
@@ -406,7 +364,7 @@ margin:15px 0;
 }
 
 .modal-card .spark{
-color:#a66b72;
+color:#ad7770;
 font-size:1.5rem;
 }
 
@@ -419,13 +377,8 @@ color:#e9d9f4;
 }
 
 .end .heart{
-font-size:2.2rem;
-color:#d89ba5;
-}
-
-.end .heart:after{
-content:" 🌹";
-font-size:1.5rem;
+font-size:1.8rem;
+color:#e8b8d2;
 }
 
 .end p{
@@ -436,7 +389,7 @@ margin:12px 0;
 .footer{
 font-size:.72rem;
 letter-spacing:.18em;
-color:#c3a8c9;
+color:#a996bd;
 margin-top:30px;
 }
 
@@ -485,18 +438,11 @@ width:min(470px,100%);
 padding:42px 30px;
 text-align:center;
 border-radius:12px;
-background:linear-gradient(145deg,#f8e9cf,#ead5bd);
-color:#805b62;
-border:1px solid #c8a98b;
+background:linear-gradient(145deg,#fff9eb,#eee0ce);
+color:#765443;
 box-shadow:0 20px 90px #0009;
 animation:popIn .35s ease;
-}
-
-.love-card:before{
-content:"🌹";
-display:block;
-font-size:28px;
-margin-bottom:12px;
+border:1px solid #d4b99a;
 }
 
 @keyframes popIn{
@@ -506,7 +452,7 @@ to{opacity:1;transform:scale(1) translateY(0)}
 
 .love-card .quote-decoration{
 font-size:1.5rem;
-color:#a66b72;
+color:#ad7770;
 }
 
 .love-card p{
@@ -516,8 +462,8 @@ margin:22px 0;
 
 .love-card button{
 border:0;
-background:#b77c83;
-color:#fff5e9;
+background:#ead8c5;
+color:#765443;
 border-radius:30px;
 padding:10px 22px;
 font-family:'DM Sans',sans-serif;
@@ -536,8 +482,13 @@ cursor:pointer;
 
 .chapter:after{
 font-size:25px;
-top:15px;
-right:17px;
+top:17px;
+right:18px;
+}
+
+.chapter-head:after{
+font-size:17px;
+letter-spacing:5px;
 }
 
 .letter{font-size:1.2rem}
@@ -545,10 +496,6 @@ right:17px;
 .note{min-width:125px}
 
 .love-star{font-size:18px;padding:7px}
-
-.chapter-head h2{
-padding:0 8px;
-}
 
 }
 
@@ -562,11 +509,6 @@ animation-iteration-count:1!important;
 scroll-behavior:auto!important;
 }
 
-}
-
-::selection{
-background:#b77c83;
-color:#fff4e6;
 }
 
 </style>
@@ -613,8 +555,6 @@ READ OUR LITTLE STORY
 
 <div class="letter">
 
-<!-- YOUR ORIGINAL LETTER — UNCHANGED -->
-
 <p>Sometimes I sit and think about how everything started and honestly it's still funny to me that a simple game like Among Us brought me to someone who would eventually become my entire world. Out of all the people I could have met and all the random games I could have joined somehow I ended up finding you. I never imagined that a game would introduce me to someone who would become so important to me. But from the moment I first saw you something about you caught my attention. I don't even know how to explain it properly but there was something that made me choose you. And look at us now. The girl I met through a game became the girl I want to tell everything to the girl whose presence makes my days better and the girl who holds such a special place in my heart that nobody else could ever replace it.</p>
 
 <p>I sometimes wish I could go back to that very beginning just for a moment and see everything through the eyes of the person I was back then. I would never have guessed how much you would come to mean to me. I would never have known that those first little interactions would turn into something I would treasure so deeply. Back then you were someone I had just met someone I wanted to know more about someone who made me curious. But slowly without me even realising when it happened you became someone I couldn't imagine my everyday life without. Our conversations became something I looked forward to your messages became something I smiled at and even the most random things became interesting simply because they came from you. You made ordinary moments feel special without even trying.</p>
@@ -653,7 +593,7 @@ READ OUR LITTLE STORY
 
 </div>
 
-<div class="divider">✧ ♡ ✧</div>
+<div class="divider">❀ ♡ ❀</div>
 
 <div class="chapter-head">
 
@@ -710,7 +650,7 @@ a tiny promise
 
 </main>
 
-<!-- NOTE POPUP -->
+<!-- ORIGINAL NOTE POPUP -->
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="A little note">
 
@@ -718,7 +658,7 @@ a tiny promise
 
 <button class="close" aria-label="Close">×</button>
 
-<div class="spark">✧ ♡ ✧</div>
+<div class="spark">❀ ♡ ❀</div>
 
 <p id="noteText"></p>
 
@@ -728,13 +668,13 @@ a tiny promise
 
 </div>
 
-<!-- LOVE QUOTE POPUP -->
+<!-- LOVE STAR POPUP -->
 
 <div class="love-modal" id="loveModal" role="dialog" aria-modal="true">
 
 <div class="love-card">
 
-<div class="quote-decoration">✧ ･ﾟ♡ ･ﾟ✧</div>
+<div class="quote-decoration">❀ ･ﾟ♡ ･ﾟ❀</div>
 
 <p id="loveQuote"></p>
 
