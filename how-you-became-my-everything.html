@@ -22,6 +22,7 @@
 }
 
 *{box-sizing:border-box}
+
 html{scroll-behavior:smooth}
 
 body{
@@ -108,7 +109,9 @@ color:#d8c5f0;
 .hero h1{
 font:500 clamp(3rem,8vw,6.5rem)/1.02 'Playfair Display',serif;
 margin:25px 0 18px;
+
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='15'%3E%3Crect width='48' height='15' fill='%23e9dafa'/%3E%3Ctext x='0' y='6' font-size='5.5' fill='%238b70a9' font-family='Arial' font-weight='bold'%3EDRISHU%3C/text%3E%3Ctext x='0' y='13' font-size='5.5' fill='%238b70a9' font-family='Arial' font-weight='bold'%3EDRISHU%3C/text%3E%3C/svg%3E");
+
 background-size:48px 15px;
 background-repeat:repeat;
 -webkit-background-clip:text;
@@ -153,10 +156,10 @@ padding:0 20px 100px;
 }
 
 .chapter{
-overflow:visible !important;
-margin-top:85px;
 position:relative;
 isolation:isolate;
+overflow:visible !important;
+margin-top:85px;
 
 background:
 linear-gradient(145deg,transparent 49.7%,#d2b99a 50%,transparent 50.4%),
@@ -179,15 +182,20 @@ top:-76px;
 left:0;
 width:100%;
 height:78px;
+
 background:linear-gradient(
 145deg,
 #e9d7bd,
 #f7edda 48%,
 #dfc6a8
 );
+
 clip-path:polygon(0 0,100% 0,50% 100%);
 filter:drop-shadow(0 -3px 4px #0003);
-z-index:-1;
+
+/* IMPORTANT FIX */
+z-index:0;
+
 pointer-events:none;
 }
 
@@ -226,6 +234,8 @@ font:1.4rem 'Caveat',cursive;
 color:#a77d69;
 }
 
+/* ROSE ABOVE HEADING */
+
 .chapter-head .tiny::before{
 content:"🌹";
 display:block;
@@ -245,7 +255,7 @@ color:#987b68;
 margin:0;
 }
 
-.chapter-head:after{
+.chapter-head::after{
 content:"❀  ·  ♡  ·  ❀";
 display:block;
 margin-top:15px;
@@ -268,7 +278,9 @@ color:transparent;
 
 .letter p{
 margin:0 0 22px;
+
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='6' viewBox='0 0 28 6'%3E%3Crect width='28' height='6' fill='%23594337'/%3E%3Cg fill='%23f4ead8' font-family='Arial,sans-serif' font-size='2.7' font-weight='bold'%3E%3Ctext x='0' y='2.8'%3EDRISHU%3C/text%3E%3Ctext x='0' y='5.7'%3EDRISHU%3C/text%3E%3C/g%3E%3C/svg%3E");
+
 background-size:28px 6px;
 background-repeat:repeat;
 -webkit-background-clip:text;
@@ -281,7 +293,7 @@ color:transparent;
 font-size:1.35em;
 }
 
-/* DIVIDER */
+/* LETTER DIVIDER */
 
 .divider{
 text-align:center;
@@ -506,7 +518,7 @@ top:-58px;
 height:60px;
 }
 
-.chapter-head:after{
+.chapter-head::after{
 font-size:17px;
 letter-spacing:5px;
 }
@@ -519,7 +531,10 @@ font-size:22px;
 
 .note{min-width:125px}
 
-.love-star{font-size:18px;padding:7px}
+.love-star{
+font-size:18px;
+padding:7px;
+}
 
 }
 
@@ -544,6 +559,7 @@ scroll-behavior:auto!important;
 <div class="glow two"></div>
 
 <header class="hero">
+
 <div class="hero-inner">
 
 <div class="eyebrow">a little piece of my heart · just for you</div>
@@ -558,6 +574,7 @@ READ OUR LITTLE STORY
 </a>
 
 </div>
+
 </header>
 
 <main id="letter">
@@ -565,9 +582,13 @@ READ OUR LITTLE STORY
 <article class="chapter">
 
 <div class="chapter-head">
+
 <div class="tiny">to my favourite girl</div>
+
 <h2>How You Became My Everything</h2>
+
 <p>some words I wish I could say while looking right at you</p>
+
 </div>
 
 <div class="letter">
@@ -613,13 +634,17 @@ READ OUR LITTLE STORY
 <div class="divider">❀ ♡ ❀</div>
 
 <div class="chapter-head">
+
 <div class="tiny">always yours</div>
+
 <p>and that's only the beginning of our story</p>
+
 </div>
 
 </article>
 
 <section class="note-area">
+
 <h3>little notes hidden just for you</h3>
 
 <div class="notes">
@@ -652,9 +677,13 @@ a tiny promise
 </section>
 
 <div class="end">
+
 <div class="heart">♡</div>
+
 <p>from the boy who chose you in Among Us<br>and keeps choosing you every day</p>
+
 <div class="footer">MADE WITH ALL MY LOVE · JUST FOR YOU</div>
+
 </div>
 
 </main>
@@ -664,10 +693,15 @@ a tiny promise
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="A little note">
 
 <div class="modal-card">
+
 <button class="close" aria-label="Close">×</button>
+
 <div class="spark">❀ ♡ ❀</div>
+
 <p id="noteText"></p>
+
 <div class="spark">♡</div>
+
 </div>
 
 </div>
@@ -677,11 +711,17 @@ a tiny promise
 <div class="love-modal" id="loveModal" role="dialog" aria-modal="true">
 
 <div class="love-card">
+
 <div class="quote-decoration">❀ ･ﾟ♡ ･ﾟ❀</div>
+
 <p id="loveQuote"></p>
+
 <div class="quote-decoration">♡</div>
+
 <br>
+
 <button onclick="closeLoveModal()">keep this little reminder ♡</button>
+
 </div>
 
 </div>
@@ -832,12 +872,19 @@ closeLoveModal();
 const starPositions=[
 
 {top:'13%',left:'5%'},
+
 {top:'23%',right:'6%'},
+
 {top:'43%',left:'3%'},
+
 {top:'56%',right:'4%'},
+
 {top:'73%',left:'5%'},
+
 {top:'83%',right:'5%'},
+
 {top:'92%',left:'13%'},
+
 {top:'35%',right:'12%'}
 
 ];
@@ -847,6 +894,7 @@ starPositions.forEach((pos,index)=>{
 const star=document.createElement('button');
 
 star.className='love-star';
+
 star.innerHTML='✦';
 
 star.setAttribute('aria-label','Open a little love message');
@@ -867,8 +915,11 @@ document.body.appendChild(star);
 document.addEventListener('keydown',e=>{
 
 if(e.key==='Escape'){
+
 closeModal();
+
 closeLoveModal();
+
 }
 
 });
