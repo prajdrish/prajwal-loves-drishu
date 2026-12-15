@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -64,18 +65,6 @@ radial-gradient(ellipse at 90% 90%,#58334d44,transparent 45%);
 z-index:-1;
 }
 
-/* SUBTLE DRISHU BACKGROUND TEXTURE */
-
-.name-dust{
-position:fixed;
-inset:0;
-pointer-events:none;
-z-index:-1;
-opacity:.075;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='100'%3E%3Ctext x='0' y='25' fill='%23e8d7ff' font-size='10' font-family='Georgia' letter-spacing='3'%3EDRISHU%3C/text%3E%3Ctext x='65' y='75' fill='%23e8d7ff' font-size='10' font-family='Georgia' letter-spacing='3'%3EDRISHU%3C/text%3E%3C/svg%3E");
-background-size:180px 100px;
-}
-
 .glow{
 position:fixed;
 width:380px;
@@ -117,10 +106,18 @@ font-size:.68rem;
 color:#d8c5f0;
 }
 
+/* MICRO DRISHU TYPOGRAPHY
+   Tiny DRISHU words are clipped inside the heading letters.
+*/
+
 .hero h1{
 font:500 clamp(3rem,8vw,6.5rem)/1.02 'Playfair Display',serif;
 margin:25px 0 18px;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='86' height='30'%3E%3Crect width='86' height='30' fill='%23e9dafa'/%3E%3Ctext x='1' y='10' font-size='6' fill='%238b70a9' font-family='Arial'%3EDRISHU DRISHU%3C/text%3E%3Ctext x='1' y='22' font-size='6' fill='%238b70a9' font-family='Arial'%3EDRISHU DRISHU%3C/text%3E%3C/svg%3E");
+
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='15'%3E%3Crect width='48' height='15' fill='%23e9dafa'/%3E%3Ctext x='0' y='6' font-size='5.5' fill='%238b70a9' font-family='Arial' font-weight='bold'%3EDRISHU%3C/text%3E%3Ctext x='0' y='13' font-size='5.5' fill='%238b70a9' font-family='Arial' font-weight='bold'%3EDRISHU%3C/text%3E%3C/svg%3E");
+
+background-size:48px 15px;
+background-repeat:repeat;
 -webkit-background-clip:text;
 background-clip:text;
 color:transparent;
@@ -269,7 +266,7 @@ margin-top:7px;
 color:#a58cae;
 }
 
-/* EXISTING NOTE MODAL */
+/* ORIGINAL NOTE MODAL */
 
 .modal{
 position:fixed;
@@ -417,39 +414,6 @@ font-family:'DM Sans',sans-serif;
 cursor:pointer;
 }
 
-/* GIANT DRISHU TYPOGRAPHY ILLUSION */
-
-.drishu-art{
-margin:85px auto 15px;
-width:100%;
-text-align:center;
-position:relative;
-}
-
-.drishu-art .art-caption{
-font:1.5rem 'Caveat',cursive;
-color:#d9c5ed;
-margin-bottom:25px;
-}
-
-.drishu-svg{
-width:100%;
-height:auto;
-overflow:visible;
-filter:drop-shadow(0 0 20px #c69ce755);
-}
-
-.drishu-svg text{
-font-family:Georgia,serif;
-font-weight:bold;
-}
-
-.drishu-art .art-bottom{
-font:1.3rem 'Caveat',cursive;
-color:#d9c5ed;
-margin-top:15px;
-}
-
 @media(max-width:600px){
 .hero{min-height:75vh}
 .chapter{padding:30px 24px}
@@ -457,7 +421,14 @@ margin-top:15px;
 .letter{font-size:1.2rem}
 .note{min-width:125px}
 .love-star{font-size:18px;padding:7px}
-.drishu-art{margin-top:65px}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation-duration:.01ms!important;
+animation-iteration-count:1!important;
+scroll-behavior:auto!important;
+}
 }
 </style>
 </head>
@@ -465,7 +436,6 @@ margin-top:15px;
 <body>
 
 <div id="stars"></div>
-<div class="name-dust"></div>
 <div class="glow"></div>
 <div class="glow two"></div>
 
@@ -580,39 +550,6 @@ a tiny promise
 <p>from the boy who chose you in Among Us<br>and keeps choosing you every day</p>
 <div class="footer">MADE WITH ALL MY LOVE · JUST FOR YOU</div>
 </div>
-
-<!-- GIANT DRISHU ILLUSION -->
-
-<section class="drishu-art">
-
-<div class="art-caption">
-and if you ever zoom into my world...
-</div>
-
-<svg class="drishu-svg" viewBox="0 0 1200 330" role="img" aria-label="DRISHU made from thousands of tiny DRISHU words">
-
-<defs>
-<pattern id="tinyDrishu" width="47" height="19" patternUnits="userSpaceOnUse">
-<rect width="47" height="19" fill="#171128"/>
-<text x="1" y="13" font-size="8" fill="#e8d7ff" font-family="Arial" letter-spacing="1">DRISHU</text>
-</pattern>
-</defs>
-
-<text x="50%" y="72%"
-text-anchor="middle"
-font-size="245"
-letter-spacing="-8"
-fill="url(#tinyDrishu)">
-DRISHU
-</text>
-
-</svg>
-
-<div class="art-bottom">
-even the tiniest parts of my world spell your name ♡
-</div>
-
-</section>
 
 </main>
 
@@ -730,16 +667,36 @@ const loveQuotes=[
 
 ];
 
+let shuffledQuotes=[];
 let quoteIndex=0;
 
 const loveModal=document.getElementById('loveModal');
 const loveQuote=document.getElementById('loveQuote');
 
+function shuffleQuotes(){
+
+shuffledQuotes=[...loveQuotes];
+
+for(let i=shuffledQuotes.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+
+[shuffledQuotes[i],shuffledQuotes[j]]=
+[shuffledQuotes[j],shuffledQuotes[i]];
+}
+
+quoteIndex=0;
+
+}
+
 function openLoveModal(){
 
-loveQuote.textContent=loveQuotes[quoteIndex];
+if(quoteIndex>=shuffledQuotes.length){
+shuffleQuotes();
+}
 
-quoteIndex=(quoteIndex+1)%loveQuotes.length;
+loveQuote.textContent=shuffledQuotes[quoteIndex];
+
+quoteIndex++;
 
 loveModal.classList.add('show');
 
@@ -748,6 +705,8 @@ loveModal.classList.add('show');
 function closeLoveModal(){
 loveModal.classList.remove('show');
 }
+
+shuffleQuotes();
 
 loveModal.addEventListener('click',e=>{
 if(e.target===loveModal){
@@ -801,3 +760,4 @@ closeLoveModal();
 
 </body>
 </html>
+```
