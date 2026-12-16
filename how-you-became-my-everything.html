@@ -761,59 +761,6 @@ scroll-behavior:auto!important;
 }
 
 }
-
-/* LOVE SONG PLAYER */
-.music-modal{
-  position:fixed; inset:0; z-index:100;
-  display:grid; place-items:center; padding:20px;
-  background:rgba(7,7,23,.88); backdrop-filter:blur(9px);
-}
-.music-modal.hidden{display:none}
-.music-card{
-  width:min(520px,100%); max-height:90vh; overflow:auto;
-  padding:34px 28px; text-align:center; color:#765443;
-  background:linear-gradient(145deg,#fff9eb,#eee0ce);
-  border:1px solid #d4b99a; border-radius:14px;
-  box-shadow:0 24px 90px #000a; animation:popIn .35s ease;
-}
-.music-card .music-ornament{color:#ad7770;font-size:1.5rem}
-.music-card h2{
-  margin:12px 0 8px; font:500 clamp(1.7rem,5vw,2.3rem) 'Playfair Display',serif;
-}
-.music-card .music-message{
-  font:1.55rem/1.35 'Caveat',cursive; margin:12px 0 22px;
-}
-.music-list{display:grid;gap:8px;margin:18px 0}
-.music-track{
-  width:100%; border:1px solid #d8c0a5; border-radius:9px;
-  padding:11px 14px; text-align:left; cursor:pointer;
-  background:#fff9ed; color:#765443; font:1rem 'DM Sans',sans-serif;
-  transition:.2s;
-}
-.music-track.active{background:#ead5c6;border-color:#a66b63}
-.music-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
-.music-actions button,.mini-music button{
-  border:0;border-radius:30px;padding:11px 19px;cursor:pointer;
-  color:#fff8ed;background:#9b6965;font:500 .9rem 'DM Sans',sans-serif;
-}
-.music-actions .secondary{background:#dfc9b5;color:#765443}
-.music-status{min-height:20px;color:#98796a;font:.78rem 'DM Sans',sans-serif;margin-top:10px}
-.mini-music{
-  position:fixed;z-index:15;right:18px;bottom:18px;
-  display:flex;align-items:center;gap:10px;max-width:calc(100vw - 30px);
-  padding:10px 13px;border:1px solid #d4b99a;border-radius:40px;
-  background:linear-gradient(145deg,#fff9eb,#eee0ce);color:#765443;
-  box-shadow:0 8px 30px #0007;font:.82rem 'DM Sans',sans-serif;
-}
-.mini-music[hidden]{display:none}
-.mini-music .now-playing{max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mini-music button{padding:8px 13px}
-@media(max-width:600px){
-  .music-card{padding:28px 19px}
-  .mini-music{right:10px;bottom:10px;gap:7px;padding:8px 10px}
-  .mini-music .now-playing{max-width:105px}
-}
-
 </style>
 </head>
 
@@ -991,41 +938,6 @@ a tiny promise
 
 </main>
 
-
-<!-- MUSIC INTRO POPUP: appears before the envelope can be opened -->
-<div class="music-modal" id="musicModal" role="dialog" aria-modal="true" aria-labelledby="musicTitle">
-  <div class="music-card">
-    <div class="music-ornament">❀ ･ﾟ♡ ･ﾟ❀</div>
-    <h2 id="musicTitle">A little soundtrack for you</h2>
-    <p class="music-message">These are the songs that were playing in my head while I was making this, while thinking about you and missing you. Play them while reading, my love. Every song reminds me of you. ♡</p>
-    <div class="music-list" id="musicList">
-      <button class="music-track active" data-track="0">♫ &nbsp; Perfect</button>
-      <button class="music-track" data-track="1">♫ &nbsp; Those Eyes</button>
-      <button class="music-track" data-track="2">♫ &nbsp; I Wanna Be Yours</button>
-      <button class="music-track" data-track="3">♫ &nbsp; A Thousand Years</button>
-      <button class="music-track" data-track="4">♫ &nbsp; Until I Found You</button>
-    </div>
-    <div class="music-actions">
-      <button id="musicPlay">▶ Play</button>
-      <button id="musicPause" class="secondary">Ⅱ Pause</button>
-      <button id="musicNext" class="secondary">Next song ♡</button>
-    </div>
-    <div class="music-status" id="musicStatus">Choose a song and press play ♡</div>
-    <div class="music-actions">
-      <button id="musicContinue" class="secondary">Read my letter ♡</button>
-    </div>
-  </div>
-</div>
-
-<div class="mini-music" id="miniMusic" hidden>
-  <span>♫</span>
-  <span class="now-playing" id="nowPlaying">Perfect</span>
-  <button id="miniPlayPause" aria-label="Play or pause music">▶</button>
-  <button id="miniNext" aria-label="Next song">↗</button>
-</div>
-
-<audio id="loveAudio" preload="none"></audio>
-
 <!-- NOTE POPUP -->
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="A little note">
@@ -1065,81 +977,6 @@ a tiny promise
 </div>
 
 <script>
-
-
-/* LOVE SONG PLAYER
-   Put your legally obtained audio files in a folder named "music"
-   beside this HTML file, using the exact filenames below. */
-const loveTracks = [
-  { title: "Perfect", file: "music/perfect.mp3" },
-  { title: "Those Eyes", file: "music/those-eyes.mp3" },
-  { title: "I Wanna Be Yours", file: "music/i-wanna-be-yours.mp3" },
-  { title: "A Thousand Years", file: "music/a-thousand-years.mp3" },
-  { title: "Until I Found You", file: "music/until-i-found-you.mp3" }
-];
-
-const loveAudio = document.getElementById("loveAudio");
-const musicModal = document.getElementById("musicModal");
-const musicStatus = document.getElementById("musicStatus");
-const musicList = document.getElementById("musicList");
-const nowPlaying = document.getElementById("nowPlaying");
-const miniMusic = document.getElementById("miniMusic");
-let currentTrack = 0;
-
-function selectLoveTrack(index, autoplay=false) {
-  currentTrack = (index + loveTracks.length) % loveTracks.length;
-  const track = loveTracks[currentTrack];
-  loveAudio.src = track.file;
-  nowPlaying.textContent = track.title;
-  document.querySelectorAll(".music-track").forEach((button, i) => {
-    button.classList.toggle("active", i === currentTrack);
-    button.setAttribute("aria-pressed", i === currentTrack ? "true" : "false");
-  });
-  musicStatus.textContent = "Selected: " + track.title + " ♡";
-  if (autoplay) playLoveMusic();
-}
-
-async function playLoveMusic() {
-  if (!loveAudio.src) selectLoveTrack(currentTrack);
-  try {
-    await loveAudio.play();
-    musicStatus.textContent = "Now playing: " + loveTracks[currentTrack].title + " ♡";
-    document.getElementById("miniPlayPause").textContent = "Ⅱ";
-  } catch (error) {
-    musicStatus.textContent = "Add the song files to your music folder, then press play ♡";
-  }
-}
-
-function pauseLoveMusic() {
-  loveAudio.pause();
-  document.getElementById("miniPlayPause").textContent = "▶";
-  musicStatus.textContent = "Paused ♡";
-}
-
-function nextLoveTrack() {
-  selectLoveTrack(currentTrack + 1, true);
-}
-
-musicList.addEventListener("click", event => {
-  const button = event.target.closest("[data-track]");
-  if (button) selectLoveTrack(Number(button.dataset.track), true);
-});
-document.getElementById("musicPlay").addEventListener("click", playLoveMusic);
-document.getElementById("musicPause").addEventListener("click", pauseLoveMusic);
-document.getElementById("musicNext").addEventListener("click", nextLoveTrack);
-document.getElementById("miniNext").addEventListener("click", nextLoveTrack);
-document.getElementById("miniPlayPause").addEventListener("click", () => {
-  if (loveAudio.paused) playLoveMusic(); else pauseLoveMusic();
-});
-document.getElementById("musicContinue").addEventListener("click", () => {
-  musicModal.classList.add("hidden");
-  miniMusic.hidden = false;
-});
-loveAudio.addEventListener("ended", nextLoveTrack);
-loveAudio.addEventListener("error", () => {
-  musicStatus.textContent = "I couldn't find that audio file. Check the music folder and filenames ♡";
-});
-selectLoveTrack(0);
 
 /* ENVELOPE OPENING */
 
